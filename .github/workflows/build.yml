@@ -53,6 +53,12 @@ jobs:
           GAME_VERSION: EMERALD
         run: make -j$(nproc) -O all
 
+      - name: Upload ROM artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: emerald-rom
+          path: "*.gba"
+
   build-firered:
     if: github.actor != 'allcontributors[bot]'
     runs-on: ubuntu-latest
